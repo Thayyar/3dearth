@@ -1,0 +1,6 @@
+{
+  "name": "Geo·Lab 3D Earth Atlas",
+  "description": "An interactive hand-controlled 3D Earth atlas educational lab using Three.js and MediaPipe hand gesture detection.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

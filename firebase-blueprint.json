@@ -1,0 +1,57 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Public and private user account metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Unique Firebase Authentication UID."
+        },
+        "email": {
+          "type": "string",
+          "description": "Registered email address."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the profile was initialized."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of last profile update."
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "StarredCity": {
+      "title": "Starred City",
+      "description": "A metropolis that the user has marked as starred.",
+      "type": "object",
+      "properties": {
+        "cityId": {
+          "type": "string",
+          "description": "The unique slug or ID of the starred metropolis."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the city was starred."
+        }
+      },
+      "required": ["cityId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "User" },
+      "description": "Root user profile document."
+    },
+    "/users/{userId}/stars/{cityId}": {
+      "schema": { "$ref": "StarredCity" },
+      "description": "Individual metropolis starred by the user."
+    }
+  }
+}
